@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wypożyczalnia książek online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="frame">
+    <header class="site-header" aria-label="Główna nawigacja">
+      <nav class="tabs" role="navigation">
+        <a class="tab" href="index.html">strona główna</a>
+        <a class="tab" href="katalog.html">katalog</a>
+        <a class="tab" href="logowanie.html" data-auth="guest">logowanie</a>
+        <a class="tab" href="rejestracja.html" data-auth="guest">rejestracja</a>
+        <a class="tab is-active" href="profil.html" data-auth="user">mój profil</a>
+        <a class="tab" href="#" data-auth="user" data-logout>wyloguj się</a>
+        <span class="tab" data-auth="user">zalogowano: <strong data-me></strong></span>
+      </nav>
+    </header>
+
+    <main class="content" id="main-content">
+      <section class="section" aria-labelledby="h-profil">
+        <h1 id="h-profil">Mój profil</h1>
+        <div class="section" style="margin-top:1rem">
+                    <div class="card">
+            <h3 class="card-title">Zmień hasło</h3>
+            <div class="card-body">
+              <form id="password-form" class="form" autocomplete="off">
+                <label class="form-row">
+                  <span>Aktualne hasło</span>
+                  <input type="password" name="oldPassword" required>
+                </label>
+                <label class="form-row">
+                  <span>Nowe hasło (min. 6 znaków)</span>
+                  <input type="password" name="newPassword" minlength="6" required>
+                </label>
+                <label class="form-row">
+                  <span>Powtórz nowe hasło</span>
+                  <input type="password" name="newPassword2" minlength="6" required>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn">Zmień hasło</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+<section class="section" style="margin-top:1rem">
+  <div class="card">
+    <h2 class="card-title">Moje wypożyczenia</h2>
+    <div class="card-body" style="overflow:auto">
+      <table class="table" id="my-borrows-table">
+        <thead>
+          <tr>
+            <th>ID wypożyczenia</th>
+            <th>Tytuł</th>
+            <th>Autor</th>
+            <th>Data wypożyczenia</th>
+            <th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody id="my-borrows-list">
+          </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+            <div class="card" style="margin-top:1rem" data-admin>
+            <h2 class="card-title">Lista książek</h2>
+            <div class="card-body">
+              <div style="overflow:auto">
+                <table class="table" id="book-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Tytuł</th>
+                      <th>Autor</th>
+                      <th>Dostępność</th>
+                      <th>Data dodania</th>
+                       <th>Akcje</th>
+                    </tr>
+                  </thead>
+                  <tbody id="book-list">
+                    </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+      <!-- Zaproponuj książkę (wszyscy zalogowani) -->
+<section class="section">
+  <div class="card">
+    <h2 class="card-title">Zaproponuj książkę</h2>
+    <div class="card-body">
+      <form id="book-form" class="form" autocomplete="off">
+        <label class="form-row">
+          <span>Tytuł</span>
+          <input type="text" name="title" required>
+        </label>
+        <label class="form-row">
+          <span>Autor</span>
+          <input type="text" name="author" required>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Wyślij do akceptacji</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Do akceptacji (ADMIN) -->
+<section class="section" data-admin style="display:none">
+  <div class="card">
+    <h2 class="card-title">Propozycje do akceptacji</h2>
+    <div class="card-body" style="overflow:auto">
+      <table class="table" id="pending-table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Tytuł</th><th>Autor</th><th>Dodał</th><th>Data</th><th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody id="pending-list"><!-- JS --></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- Zwroty do akceptacji (ADMIN) -->
+<section class="section" data-admin style="display:none">
+  <div class="card">
+    <h2 class="card-title">Zwroty do akceptacji</h2>
+    <div class="card-body" style="overflow:auto">
+      <table class="table" id="returns-pending-table">
+        <thead>
+          <tr>
+            <th>ID wypożyczenia</th>
+            <th>Tytuł</th>
+            <th>Autor</th>
+            <th>Użytkownik</th>
+            <th>Wypożyczono</th>
+            <th>Zgłoszono zwrot</th>
+            <th>Akcje</th>
+          </tr>
+        </thead>
+        <tbody id="returns-pending-list"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+  <script defer>
+    (async () => {
+      try {
+        const res = await fetch('/api/me', { credentials: 'include' });
+        const me = await res.json();
+        if (!me.ok) location.href = 'logowanie.html';
+      } catch { location.href = 'logowanie.html'; }
+    })();
+  </script>
+</body>
+</html>

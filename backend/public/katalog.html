@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wypożyczalnia książek online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="frame">
+    <header class="site-header" aria-label="Główna nawigacja">
+      <nav class="tabs" role="navigation">
+        <a class="tab" href="index.html">strona główna</a>
+        <a class="tab is-active" href="katalog.html">katalog</a>
+        <a class="tab" href="logowanie.html" data-auth="guest">logowanie</a>
+        <a class="tab" href="rejestracja.html" data-auth="guest">rejestracja</a>
+        <a class="tab" href="profil.html" data-auth="user">mój profil</a>
+        <a class="tab" href="#" data-auth="user" data-logout>wyloguj się</a>
+        <span class="tab" data-auth="user">zalogowano: <strong data-me></strong></span>
+      </nav>
+    </header>
+    <main class="content" id="main-content">
+      <h1>Katalog</h1>
+      <div class="card">
+        <h2 class="card-title">Wszystkie książki</h2>
+        <div class="card-body" style="overflow:auto">
+          <table class="table" id="catalog-table">
+  <thead>
+    <tr>
+      <th>Tytuł</th>
+      <th>Autor</th>
+      <th>Dostępność</th>
+      <th>Data dodania</th>
+      <th>Akcje</th>
+    </tr>
+  </thead>
+  <tbody id="catalog-list"></tbody>
+</table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

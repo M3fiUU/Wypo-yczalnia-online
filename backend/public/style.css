@@ -1,0 +1,141 @@
+/* ===== Dark tokens ===== */
+:root{
+  --bg: #0b1220;        
+  --bg-grad-a:#0b1220;
+  --bg-grad-b:#111827;
+  --card:#0f172a;      
+  --ink:#e5e7eb;       
+  --muted:#9ca3af;     
+  --line:#1f2937;      
+  --primary:#60a5fa;   
+  --success:#34d399;    
+  --danger:#f87171;     
+  --accent:#c084fc;    
+  --rad:12px;
+  --shadow:0 6px 22px rgba(0,0,0,.35);
+  --gap:16px;
+}
+
+/* ===== Reset skrócony ===== */
+*{box-sizing:border-box} html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(135deg,var(--bg-grad-a),var(--bg-grad-b)) fixed;
+}
+
+/* ===== Rama strony ===== */
+.frame{
+  max-width:1100px;margin:20px auto;padding:0;background:var(--card);
+  border-radius:var(--rad);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;min-height:calc(100vh - 40px);
+  border:1px solid var(--line);
+}
+
+/* ===== Header + nawigacja ===== */
+.site-header{
+  padding:48px 20px 64px;
+  background:linear-gradient(90deg,#059669,#2563eb);
+  border-top-left-radius:var(--rad);
+  border-top-right-radius:var(--rad);
+}
+.tabs{position:relative;display:flex;gap:8px;justify-content:center;margin-top:-28px;flex-wrap:wrap}
+.tab{
+  text-decoration:none;color:var(--ink);
+  background:#0b1220;border:1px solid var(--line);
+  border-radius:10px;padding:10px 14px;font-weight:700;text-transform:uppercase;font-size:.9rem;
+  transition:.15s box-shadow,.15s transform,.15s background,.15s color;
+  box-shadow:0 3px 0 rgba(0,0,0,.25)
+}
+.tab:hover{transform:translateY(-1px);background:#111827}
+.tab.is-active{background:var(--primary);color:#0b1220;border-color:var(--primary)}
+
+/* ===== Główna treść ===== */
+.content{padding:24px 20px;border-top:1px solid var(--line);flex:1}
+.content h1{margin:0 0 12px;font-size:2.2rem;color:var(--primary)}
+.content h2{
+  margin:24px 0 8px;font-size:1.4rem;color:var(--success);
+  border-bottom:2px solid rgba(52,211,153,.2);padding-bottom:6px
+}
+.content h3{margin:18px 0 6px;font-size:1.1rem;color:var(--accent)}
+.content p,.muted{color:var(--ink)}
+.muted{opacity:.75}
+
+/* ===== Tabela ===== */
+.table{
+  width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;
+  background:#0b1220;border:1px solid var(--line);
+  border-radius:10px;overflow:hidden;box-shadow:var(--shadow)
+}
+.table th,.table td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+.table thead th{
+  background:#0f172a;font-weight:800;text-transform:uppercase;font-size:.8rem;color:#cbd5e1
+}
+.table tr:last-child td{border-bottom:0}
+.table tr:nth-child(even) td{background:#0e1526}
+
+/* ===== Formularze ===== */
+.form{
+  max-width:560px;margin:20px auto;padding:20px;background:#0b1220;
+  border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)
+}
+.row,.form-row{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+label{font-weight:700;color:#cbd5e1}
+input[type="email"],input[type="password"],input[type="text"]{
+  padding:12px;border:1px solid var(--line);border-radius:10px;background:#0f172a;color:var(--ink);font-size:1rem;
+  outline:none;transition:.15s border,.15s box-shadow,.15s background
+}
+input::placeholder{color:#94a3b8}
+input:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.25);background:#111b34}
+
+/* ===== Guziki ===== */
+.btn{
+  display:inline-block;appearance:none;border:1px solid transparent;border-radius:10px;
+  padding:10px 16px;font-weight:800;cursor:pointer;background:var(--success);color:#0b1220;
+  transition:.15s transform,.15s opacity,.15s filter
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-danger{background:var(--danger);color:#0b1220}
+.btn-ghost{background:#111827;color:#e5e7eb;border-color:#1f2937}
+
+/* ===== Karty / panele ===== */
+.card,.panel{
+  background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:var(--shadow)
+}
+.card-title,.panel-title{margin:0 0 10px;font-size:1.1rem;color:var(--accent)}
+.card-body{display:block}
+
+/* ===== Lista nowości ===== */
+#home-latest{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}
+#home-latest li{
+  background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:8px;align-items:center
+}
+#home-latest li::before{content:"📚";font-size:1.1rem;opacity:.9}
+
+/* ===== Siatka ===== */
+.grid{display:grid;gap:var(--gap)}
+.grid-2{grid-template-columns:1fr 1fr}
+
+/* ===== Drobiazgi ===== */
+.badge{
+  display:inline-block;padding:6px 10px;border-radius:999px;background:#1f2937;color:#e5e7eb;font-weight:700;font-size:.8rem
+}
+.banner{margin:24px 0;text-align:center}
+.quote-banner{
+  padding:24px;background:linear-gradient(145deg,#0b1220,#0f172a);
+  border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)
+}
+.quote-banner blockquote{margin:0;font-style:italic;color:#c084fc}
+.quote-banner figcaption{margin-top:8px;color:var(--muted);font-weight:700}
+
+/* ===== RWD ===== */
+@media (max-width:880px){
+  .frame{margin:10px auto}
+  .content{padding:18px}
+  .content h1{font-size:1.8rem}
+  .grid-2{grid-template-columns:1fr}
+  .tabs{gap:6px}
+  .tab{padding:8px 12px}
+}
